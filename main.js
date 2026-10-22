@@ -3518,7 +3518,13 @@ class ImageToolkitPlugin extends obsidian.Plugin {
         };
 
         this.resolveTargetImg = (doc) => {
-            if (this.hoveredImg && this.hoveredImg.isConnected) return this.hoveredImg;
+            if (this.hoveredImg && this.hoveredImg.isConnected) {
+                if (this.hoveredImg.closest?.('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) {
+                    this.hoveredImg = null;
+                } else {
+                    return this.hoveredImg;
+                }
+            }
             const d = doc || document;
             const x = this.lastMouseX;
             const y = this.lastMouseY;
@@ -3527,7 +3533,7 @@ class ImageToolkitPlugin extends obsidian.Plugin {
                 const candidateImgs = d.querySelectorAll('.workspace-leaf.mod-active img, .workspace-leaf-content img, .oit-img-view img');
                 for (let i = 0; i < candidateImgs.length; i++) {
                     const img = candidateImgs[i];
-                    if (!img.isConnected) continue;
+                    if (!img.isConnected || img.closest?.('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) continue;
                     const rect = img.getBoundingClientRect();
                     if (rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
                         this.hoveredImg = img;
@@ -3538,6 +3544,7 @@ class ImageToolkitPlugin extends obsidian.Plugin {
                 const el = d.elementFromPoint(x, y);
                 if (el) {
                     if (el.tagName === 'IMG') {
+                        if (el.closest?.('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) return null;
                         this.hoveredImg = el;
                         return el;
                     }
@@ -3910,6 +3917,7 @@ class ImageToolkitPlugin extends obsidian.Plugin {
                     const target = event.target;
                     if (!target) return;
                     if (target.tagName === 'IMG') {
+                        if (target.closest?.('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) return;
                         this.hoveredImg = target;
                     } else if (target.closest?.('.oit-floating-zoom-btn') && this.currentZoomTargetImg?.isConnected) {
                         this.hoveredImg = this.currentZoomTargetImg;
