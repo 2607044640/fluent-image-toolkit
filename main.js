@@ -161,20 +161,22 @@ var en = {
     CUT_IMAGE_SUCCESS: 'Cut the image successfully!',
     CUT_IMAGE_ERROR: 'Fail to cut the image!',
     DELETE_IMAGE_SUCCESS: 'Delete the image successfully!',
-    // >>> Note Image Layout Settings:
-    NOTE_IMAGE_LAYOUT_SETTINGS: 'Note image layout & default size',
-    NOTE_IMAGE_LAYOUT_ENABLED_NAME: 'Enable smart image layout & default size',
-    NOTE_IMAGE_LAYOUT_ENABLED_DESC: 'Default un-sized note images to a compact width, center them, add spacing, and wrap consecutive images into rows.',
+    // >>> Note Image Organizer Settings:
+    NOTE_IMAGE_LAYOUT_SETTINGS: 'Image organize & layout',
     DEFAULT_IMAGE_WIDTH_NAME: 'Default image width (px)',
-    DEFAULT_IMAGE_WIDTH_DESC: 'Default display width for images without an explicit |width in Markdown (e.g. 325).',
+    DEFAULT_IMAGE_WIDTH_DESC: 'Width applied to un-sized images when running the organize command (e.g. 325).',
     IMAGES_PER_ROW_NAME: 'Images per row',
-    IMAGES_PER_ROW_DESC: 'Maximum consecutive images placed on a single row before wrapping to the next line (default 2).',
+    IMAGES_PER_ROW_DESC: 'Maximum consecutive images placed on one line before wrapping (default 2).',
     IMAGE_GRID_GAP_NAME: 'Image spacing (px)',
-    IMAGE_GRID_GAP_DESC: 'Horizontal and vertical gap between adjacent images.',
-    CENTER_NOTE_IMAGES_NAME: 'Center images in note',
-    CENTER_NOTE_IMAGES_DESC: 'Center single images and image rows horizontally within the note.',
-    UNIFORM_GRID_WIDTH_NAME: 'Uniform width for all images',
-    UNIFORM_GRID_WIDTH_DESC: 'Apply the default width even to images that already have a manual |width suffix in Markdown.'
+    IMAGE_GRID_GAP_DESC: 'Gap between adjacent images (set 0 to disable).',
+    CENTER_NOTE_IMAGES_NAME: 'Center pure-image lines',
+    CENTER_NOTE_IMAGES_DESC: 'Center lines that contain only images horizontally.',
+    UNIFORM_GRID_WIDTH_NAME: 'Overwrite existing image widths',
+    UNIFORM_GRID_WIDTH_DESC: 'Enabled by default: when organizing images, unify images that already have a manual |width suffix to the default width.',
+    ORGANIZE_IMAGES_CMD: 'Organize note images (size & row layout)',
+    ORGANIZE_IMAGES_DONE: 'Organized {groups} image block(s) ({images} images, {cols}/row).',
+    ORGANIZE_IMAGES_REFRESHED: 'Refreshed {count} image display style(s).',
+    ORGANIZE_IMAGES_NOOP: 'All images are already organized.'
 };
 
 // 简体中文
@@ -296,20 +298,22 @@ var zhCN = {
     CUT_IMAGE_SUCCESS: '剪切图片成功！',
     CUT_IMAGE_ERROR: '剪切图片失败！',
     DELETE_IMAGE_SUCCESS: '删除图片成功！',
-    // >>> 笔记图片默认大小与排版：
-    NOTE_IMAGE_LAYOUT_SETTINGS: '笔记图片默认大小与排版',
-    NOTE_IMAGE_LAYOUT_ENABLED_NAME: '开启图片默认大小与居中排版',
-    NOTE_IMAGE_LAYOUT_ENABLED_DESC: '自动将未指定尺寸的笔记图片设为默认大小，居中显示并添加间距，连续图片按每行数量自动排版换行。',
+    // >>> 图片整理与排版设置：
+    NOTE_IMAGE_LAYOUT_SETTINGS: '图片整理与排版',
     DEFAULT_IMAGE_WIDTH_NAME: '默认图片宽度 (px)',
-    DEFAULT_IMAGE_WIDTH_DESC: '未在 Markdown 中手动指定 |宽度 的图片默认显示宽度（例如 325）。',
+    DEFAULT_IMAGE_WIDTH_DESC: '执行整理图片命令时，为未指定尺寸的图片添加默认宽度（例如 325）。',
     IMAGES_PER_ROW_NAME: '每行图片数量',
-    IMAGES_PER_ROW_DESC: '连续图片每行最多排列张数，超出后自动换行（默认 2 张）。',
+    IMAGES_PER_ROW_DESC: '执行整理图片命令时，每行最多放几张图片，超出自动换行（默认 2 张）。',
     IMAGE_GRID_GAP_NAME: '图片间距 (px)',
-    IMAGE_GRID_GAP_DESC: '相邻图片之间的水平与垂直空隙大小。',
-    CENTER_NOTE_IMAGES_NAME: '图片居中显示',
-    CENTER_NOTE_IMAGES_DESC: '将单张图片和多图行在笔记正文区域水平居中。',
-    UNIFORM_GRID_WIDTH_NAME: '统一图片宽度（覆盖手动 |尺寸）',
-    UNIFORM_GRID_WIDTH_DESC: '开启后，已有 |305、|275 等手动宽度的图片也会统一按默认宽度对齐。'
+    IMAGE_GRID_GAP_DESC: '相邻图片之间的水平和垂直空隙（设为 0 则不留空隙）。',
+    CENTER_NOTE_IMAGES_NAME: '纯图片行居中显示',
+    CENTER_NOTE_IMAGES_DESC: '将只包含图片的行在正文中水平居中。',
+    UNIFORM_GRID_WIDTH_NAME: '整理时覆盖已有手动尺寸',
+    UNIFORM_GRID_WIDTH_DESC: '默认开启：执行整理图片命令时，会把已有手动宽度的图片也统一成默认宽度。',
+    ORGANIZE_IMAGES_CMD: '整理当前笔记图片（默认大小与每行排版）',
+    ORGANIZE_IMAGES_DONE: '已整理 {groups} 组图片（共 {images} 张，每行 {cols} 张）',
+    ORGANIZE_IMAGES_REFRESHED: '已刷新 {count} 张图片的显示状态',
+    ORGANIZE_IMAGES_NOOP: '当前没有需要整理的图片'
 };
 
 // 繁體中文
@@ -329,19 +333,21 @@ var zhTW = {
     CUT_IMAGE_SUCCESS: '成功剪下圖片！',
     CUT_IMAGE_ERROR: '剪下圖片失敗！',
     DELETE_IMAGE_SUCCESS: '成功刪除圖片！',
-    NOTE_IMAGE_LAYOUT_SETTINGS: '筆記圖片預設大小與排版',
-    NOTE_IMAGE_LAYOUT_ENABLED_NAME: '開啟圖片預設大小與置中排版',
-    NOTE_IMAGE_LAYOUT_ENABLED_DESC: '自動將未指定尺寸的筆記圖片設為預設大小，置中顯示並加上間距，連續圖片依每行數量自動排版換行。',
+    NOTE_IMAGE_LAYOUT_SETTINGS: '圖片整理與排版',
     DEFAULT_IMAGE_WIDTH_NAME: '預設圖片寬度 (px)',
-    DEFAULT_IMAGE_WIDTH_DESC: '未在 Markdown 中手動指定 |寬度 的圖片預設顯示寬度（例如 325）。',
+    DEFAULT_IMAGE_WIDTH_DESC: '執行整理圖片命令時，為未指定尺寸的圖片加上預設寬度（例如 325）。',
     IMAGES_PER_ROW_NAME: '每行圖片數量',
-    IMAGES_PER_ROW_DESC: '連續圖片每行最多排列張數，超出後自動換行（預設 2 張）。',
+    IMAGES_PER_ROW_DESC: '執行整理圖片命令時，每行最多放幾張圖片，超出自動換行（預設 2 張）。',
     IMAGE_GRID_GAP_NAME: '圖片間距 (px)',
-    IMAGE_GRID_GAP_DESC: '相鄰圖片之間的水平與垂直間距大小。',
-    CENTER_NOTE_IMAGES_NAME: '圖片置中顯示',
-    CENTER_NOTE_IMAGES_DESC: '將單張圖片與多圖行在筆記正文區域水平置中。',
-    UNIFORM_GRID_WIDTH_NAME: '統一圖片寬度（覆蓋手動 |尺寸）',
-    UNIFORM_GRID_WIDTH_DESC: '開啟後，已有 |305、|275 等手動寬度的圖片也會統一依預設寬度對齊。'
+    IMAGE_GRID_GAP_DESC: '相鄰圖片之間的水平與垂直空隙（設為 0 則不留空隙）。',
+    CENTER_NOTE_IMAGES_NAME: '純圖片行置中顯示',
+    CENTER_NOTE_IMAGES_DESC: '將只包含圖片的行在正文中水平置中。',
+    UNIFORM_GRID_WIDTH_NAME: '整理時覆蓋已有手動尺寸',
+    UNIFORM_GRID_WIDTH_DESC: '預設開啟：執行整理圖片命令時，會把已有手動寬度的圖片也統一為預設寬度。',
+    ORGANIZE_IMAGES_CMD: '整理目前筆記圖片（預設大小與每行排版）',
+    ORGANIZE_IMAGES_DONE: '已整理 {groups} 組圖片（共 {images} 張，每行 {cols} 張）',
+    ORGANIZE_IMAGES_REFRESHED: '已重新整理 {count} 張圖片的顯示狀態',
+    ORGANIZE_IMAGES_NOOP: '目前沒有需要整理的圖片'
 };
 
 const localeMap = {
@@ -579,13 +585,12 @@ const DEFAULT_SETTINGS = {
     switchTheImageHotkey: SWITCH_THE_IMAGE.DEFAULT_HOTKEY,
     doubleClickToolbar: TOOLBAR_CONF[3].class,
     viewTriggerHotkey: MODIFIER_HOTKEYS.NONE,
-    // note image layout conf
-    noteImageLayoutEnabled: true,
+    // note image organizer conf
     defaultImageWidth: 325,
     imagesPerRow: 2,
     imageGridGap: 12,
     centerNoteImages: true,
-    uniformGridWidth: false
+    uniformGridWidth: true
 };
 class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
     constructor(app, plugin) {
@@ -888,20 +893,8 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
     }
     displayNoteImageLayoutSettings(containerEl) {
         new obsidian.Setting(containerEl).setName(t("NOTE_IMAGE_LAYOUT_SETTINGS")).setHeading();
-        let defaultWidthSetting, imagesPerRowSetting, imageGapSetting, centerSetting, uniformSetting;
-        new obsidian.Setting(containerEl)
-            .setName(t("NOTE_IMAGE_LAYOUT_ENABLED_NAME"))
-            .setDesc(t("NOTE_IMAGE_LAYOUT_ENABLED_DESC"))
-            .addToggle(toggle => toggle
-            .setValue(this.plugin.settings.noteImageLayoutEnabled)
-            .onChange((value) => __awaiter(this, void 0, void 0, function* () {
-            this.plugin.settings.noteImageLayoutEnabled = value;
-            this.switchSettingsDisabled(!value, defaultWidthSetting, imagesPerRowSetting, imageGapSetting, centerSetting, uniformSetting);
-            yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
-        })));
         let defaultWidthText;
-        defaultWidthSetting = new obsidian.Setting(containerEl)
+        const defaultWidthSetting = new obsidian.Setting(containerEl)
             .setName(t("DEFAULT_IMAGE_WIDTH_NAME"))
             .setDesc(t("DEFAULT_IMAGE_WIDTH_DESC"))
             .addSlider(slider => slider
@@ -911,7 +904,6 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             defaultWidthText.innerText = " " + value + "px";
             this.plugin.settings.defaultImageWidth = value;
             yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
         })))
             .addExtraButton(button => {
             button.setIcon('rotate-ccw')
@@ -919,7 +911,6 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
                 .onClick(() => __awaiter(this, void 0, void 0, function* () {
                 this.plugin.settings.defaultImageWidth = DEFAULT_SETTINGS.defaultImageWidth;
                 yield this.plugin.saveSettings();
-                this.plugin.noteImageLayout?.refreshAll();
                 this.display();
             }));
         });
@@ -929,7 +920,7 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             el.innerText = " " + this.plugin.settings.defaultImageWidth + "px";
         });
         let imagesPerRowText;
-        imagesPerRowSetting = new obsidian.Setting(containerEl)
+        const imagesPerRowSetting = new obsidian.Setting(containerEl)
             .setName(t("IMAGES_PER_ROW_NAME"))
             .setDesc(t("IMAGES_PER_ROW_DESC"))
             .addSlider(slider => slider
@@ -939,7 +930,6 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             imagesPerRowText.innerText = " " + value;
             this.plugin.settings.imagesPerRow = value;
             yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
         })));
         imagesPerRowSetting.settingEl.createDiv('', (el) => {
             imagesPerRowText = el;
@@ -947,7 +937,7 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             el.innerText = " " + this.plugin.settings.imagesPerRow;
         });
         let imageGapText;
-        imageGapSetting = new obsidian.Setting(containerEl)
+        const imageGapSetting = new obsidian.Setting(containerEl)
             .setName(t("IMAGE_GRID_GAP_NAME"))
             .setDesc(t("IMAGE_GRID_GAP_DESC"))
             .addSlider(slider => slider
@@ -957,14 +947,14 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             imageGapText.innerText = " " + value + "px";
             this.plugin.settings.imageGridGap = value;
             yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
+            this.plugin.noteImageOrganizer?.applyBodyVars();
         })));
         imageGapSetting.settingEl.createDiv('', (el) => {
             imageGapText = el;
             el.setCssStyles({ minWidth: "3.2em", textAlign: "right" });
             el.innerText = " " + this.plugin.settings.imageGridGap + "px";
         });
-        centerSetting = new obsidian.Setting(containerEl)
+        new obsidian.Setting(containerEl)
             .setName(t("CENTER_NOTE_IMAGES_NAME"))
             .setDesc(t("CENTER_NOTE_IMAGES_DESC"))
             .addToggle(toggle => toggle
@@ -972,9 +962,9 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             .onChange((value) => __awaiter(this, void 0, void 0, function* () {
             this.plugin.settings.centerNoteImages = value;
             yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
+            this.plugin.noteImageOrganizer?.applyBodyVars();
         })));
-        uniformSetting = new obsidian.Setting(containerEl)
+        new obsidian.Setting(containerEl)
             .setName(t("UNIFORM_GRID_WIDTH_NAME"))
             .setDesc(t("UNIFORM_GRID_WIDTH_DESC"))
             .addToggle(toggle => toggle
@@ -982,9 +972,7 @@ class ImageToolkitSettingTab extends obsidian.PluginSettingTab {
             .onChange((value) => __awaiter(this, void 0, void 0, function* () {
             this.plugin.settings.uniformGridWidth = value;
             yield this.plugin.saveSettings();
-            this.plugin.noteImageLayout?.refreshAll();
         })));
-        this.switchSettingsDisabled(!this.plugin.settings.noteImageLayoutEnabled, defaultWidthSetting, imagesPerRowSetting, imageGapSetting, centerSetting, uniformSetting);
     }
     displayViewTriggerSettings(containerEl) {
         new obsidian.Setting(containerEl).setName(t("VIEW_TRIGGER_SETTINGS")).setHeading();
@@ -1696,7 +1684,7 @@ class ContainerView {
             const imgNum = this.imgInfo.imgList.length;
             if (pinMaximum < imgNum) {
                 // remove all imgViewEl and imgList
-                imgInfo.imgContainerEl.innerHTML = '';
+                imgInfo.imgContainerEl.empty();
                 // clear imgList
                 imgInfo.imgList.length = 0;
             }
@@ -2773,7 +2761,7 @@ class GalleryNavbarView {
                 if (this.galleryNavbarEl)
                     this.galleryNavbarEl.hidden = true;
                 if (this.galleryListEl)
-                    this.galleryListEl.innerHTML = '';
+                    this.galleryListEl.empty();
                 return;
             }
             // <div class="gallery-navbar"> <ul class="gallery-list"> <li> <img src='' alt=''> </li> <li...> <ul> </div>
@@ -2857,7 +2845,7 @@ class GalleryNavbarView {
             if (this.galleryListEl) {
                 this.galleryListEl.style.setProperty('transform', 'translateX(0px)');
                 // remove all childs (li) of gallery-list
-                this.galleryListEl.innerHTML = '';
+                this.galleryListEl.empty();
             }
         };
         this.initGalleryNavbar = (imgFooterEl) => {
@@ -3416,53 +3404,23 @@ class ContainerFactory {
     }
 }
 
-class NoteImageLayoutManager {
+class NoteImageOrganizer {
     constructor(plugin) {
         this.plugin = plugin;
         this.app = plugin.app;
-        this.observedEditors = new Map();
     }
     getConfig() {
         const s = this.plugin.settings || DEFAULT_SETTINGS;
         const defaultWidth = Math.max(80, Math.min(1200, Number(s.defaultImageWidth) || 325));
         const cols = Math.max(1, Math.min(6, Math.round(Number(s.imagesPerRow) || 2)));
-        const gap = Math.max(0, Math.min(64, Number.isFinite(Number(s.imageGridGap)) ? Number(s.imageGridGap) : 12));
+        const gap = Math.max(0, Math.min(40, Number.isFinite(Number(s.imageGridGap)) ? Number(s.imageGridGap) : 12));
         return {
-            enabled: s.noteImageLayoutEnabled !== false,
             defaultWidth,
             cols,
             gap,
             centered: s.centerNoteImages !== false,
             uniform: !!s.uniformGridWidth
         };
-    }
-    init() {
-        this.applyBodyVars();
-        this.plugin.registerMarkdownPostProcessor((el) => {
-            this.processReadingElement(el);
-        });
-        this.plugin.registerEvent(this.app.workspace.on('layout-change', () => this.observeAllEditors()));
-        this.plugin.registerEvent(this.app.workspace.on('active-leaf-change', () => this.observeAllEditors()));
-        this.plugin.registerEvent(this.app.workspace.on('file-open', () => this.observeAllEditors()));
-        this.plugin.registerEvent(this.app.workspace.on('editor-change', (_editor, view) => {
-            const cmContent = view?.containerEl?.querySelector?.('.markdown-source-view.is-live-preview .cm-content');
-            if (cmContent) this.scheduleEditorLayout(cmContent);
-        }));
-        this.app.workspace.onLayoutReady(() => {
-            this.refreshAll();
-        });
-        this.observeAllEditors();
-    }
-    destroy() {
-        for (const entry of this.observedEditors.values()) {
-            if (entry.timerId) window.clearTimeout(entry.timerId);
-            entry.mo.disconnect();
-            entry.ro.disconnect();
-        }
-        this.observedEditors.clear();
-        this.clearAllEditors();
-        this.unwrapAllReadingGrids();
-        this.removeBodyVars();
     }
     getAllBodies() {
         const bodies = new Set([document.body]);
@@ -3475,461 +3433,407 @@ class NoteImageLayoutManager {
     applyBodyVars() {
         const cfg = this.getConfig();
         for (const body of this.getAllBodies()) {
-            body.classList.toggle('oit-note-layout-enabled', cfg.enabled);
-            body.classList.toggle('oit-note-layout-centered', cfg.enabled && cfg.centered);
-            body.classList.toggle('oit-note-layout-uniform', cfg.enabled && cfg.uniform);
+            body.classList.toggle('oit-note-spacing-enabled', cfg.gap > 0);
+            body.classList.toggle('oit-note-center-enabled', cfg.centered);
             body.setCssProps({
-                '--oit-img-default-width': `${cfg.defaultWidth}px`,
-                '--oit-img-grid-cols': String(cfg.cols),
                 '--oit-img-grid-gap': `${cfg.gap}px`
             });
         }
     }
     removeBodyVars() {
         for (const body of this.getAllBodies()) {
-            body.classList.remove('oit-note-layout-enabled', 'oit-note-layout-centered', 'oit-note-layout-uniform');
+            body.classList.remove('oit-note-spacing-enabled', 'oit-note-center-enabled');
         }
     }
-    refreshAll() {
-        this.applyBodyVars();
-        this.observeAllEditors();
-        for (const cmContent of this.observedEditors.keys()) {
-            this.scheduleEditorLayout(cmContent);
+    isImageTarget(linkTarget, sourcePath) {
+        const clean = (linkTarget || '').split('#')[0].trim();
+        if (!clean) return false;
+        if (/\.(png|jpe?g|gif|webp|svg|bmp|avif|ico|tiff?)$/i.test(clean)) return true;
+        const dest = this.app.metadataCache.getFirstLinkpathDest(clean, sourcePath || '');
+        if (dest && /^(png|jpe?g|gif|webp|svg|bmp|avif|ico|tiff?)$/i.test(dest.extension || '')) {
+            return true;
         }
-        this.refreshAllReadingViews();
-    }
-    observeAllEditors() {
-        for (const [cmContent, entry] of this.observedEditors.entries()) {
-            if (!cmContent.isConnected) {
-                if (entry.timerId) window.clearTimeout(entry.timerId);
-                entry.mo.disconnect();
-                entry.ro.disconnect();
-                this.observedEditors.delete(cmContent);
-            }
-        }
-        this.app.workspace.iterateAllLeaves((leaf) => {
-            const containerEl = leaf.view?.containerEl;
-            if (!containerEl) return;
-            const cmContents = containerEl.querySelectorAll('.markdown-source-view.is-live-preview .cm-content');
-            cmContents.forEach((cmContent) => {
-                if (!this.observedEditors.has(cmContent)) {
-                    this.attachEditorObservers(cmContent);
-                }
-                this.scheduleEditorLayout(cmContent);
-            });
-        });
-    }
-    attachEditorObservers(cmContent) {
-        const entry = {
-            mo: null,
-            ro: null,
-            timerId: null,
-            isApplying: false
-        };
-        entry.mo = new MutationObserver((mutations) => {
-            if (entry.isApplying) return;
-            for (const m of mutations) {
-                if (m.type === 'attributes' && m.target instanceof Element && m.target.classList.contains('cm-line') && m.attributeName === 'style') {
-                    continue;
-                }
-                this.scheduleEditorLayout(cmContent);
-                return;
-            }
-        });
-        entry.mo.observe(cmContent, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['width', 'src', 'class']
-        });
-        entry.ro = new ResizeObserver(() => {
-            this.scheduleEditorLayout(cmContent);
-        });
-        entry.ro.observe(cmContent);
-        this.observedEditors.set(cmContent, entry);
-    }
-    scheduleEditorLayout(cmContent) {
-        const entry = this.observedEditors.get(cmContent);
-        if (!entry) {
-            if (cmContent.isConnected) {
-                this.attachEditorObservers(cmContent);
-                this.scheduleEditorLayout(cmContent);
-            }
-            return;
-        }
-        if (entry.timerId) return;
-        const win = cmContent.ownerDocument?.defaultView || window;
-        entry.timerId = win.setTimeout(() => {
-            entry.timerId = null;
-            this.applyEditorLayout(cmContent, entry);
-        }, 0);
-    }
-    clearAllEditors() {
-        this.app.workspace.iterateAllLeaves((leaf) => {
-            const cmContents = leaf.view?.containerEl?.querySelectorAll?.('.cm-content');
-            cmContents?.forEach((cmContent) => this.clearEditorLayout(cmContent));
-        });
-    }
-    clearEditorLayout(cmContent) {
-        if (!cmContent) return;
-        const lines = cmContent.children;
-        for (let i = 0; i < lines.length; i++) {
-            this.clearLineLayout(lines[i]);
-        }
-    }
-    clearLineLayout(lineEl) {
-        if (!lineEl || !lineEl.classList) return;
-        if (lineEl.classList.contains('oit-img-line')) {
-            lineEl.classList.remove('oit-img-line', 'oit-img-line-single', 'oit-img-line-cell', 'oit-img-line-multi', 'oit-img-in-run');
-            lineEl.style.removeProperty('--oit-col-max-width');
-            lineEl.style.removeProperty('--oit-cell-ml');
-            lineEl.style.removeProperty('--oit-cell-mr');
-            lineEl.style.removeProperty('--oit-cell-mb');
-            lineEl.style.removeProperty('--oit-line-mb');
-            lineEl.style.removeProperty('--oit-multi-max-w');
-        }
-    }
-    extractLineImages(lineEl) {
-        if (!lineEl || !lineEl.classList || !lineEl.classList.contains('cm-line')) return null;
-        if (lineEl.matches('.HyperMD-codeblock, .HyperMD-quote, .HyperMD-table-row, .HyperMD-callout, .HyperMD-list-line, .HyperMD-header')) {
-            return null;
-        }
-        if (lineEl.querySelector('.cm-formatting-link, .cm-formatting-image, .cm-hmd-internal-link, .cm-url')) {
-            return null;
-        }
-        if (lineEl.querySelector('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) {
-            return null;
-        }
-        const items = [];
-        for (let i = 0; i < lineEl.childNodes.length; i++) {
-            const node = lineEl.childNodes[i];
-            if (node.nodeType === 3) {
-                if (node.textContent && node.textContent.trim().length > 0) return null;
-                continue;
-            }
-            if (node.nodeType !== 1) continue;
-            const el = node;
-            if (el.classList.contains('cm-widgetBuffer') || el.classList.contains('cm-fold-indicator') || el.classList.contains('edit-block-button')) {
-                continue;
-            }
-            if (el.classList.contains('internal-embed')) {
-                if (!el.classList.contains('image-embed') || el.matches('.cm-embed-block:not(.image-embed)')) {
-                    return null;
-                }
-                items.push(el);
-                continue;
-            }
-            if (el.tagName === 'IMG') {
-                if (el.classList.contains('emoji')) return null;
-                items.push(el);
-                continue;
-            }
-            if (el.tagName === 'A' && this.isPureImageAnchor(el)) {
-                items.push(el);
-                continue;
-            }
-            if (el.tagName === 'SPAN' && el.getAttribute('contenteditable') === 'false' && el.childNodes.length === 0) {
-                continue;
-            }
-            return null;
-        }
-        return items.length > 0 ? items : null;
-    }
-    isPureImageAnchor(anchorEl) {
-        let hasImg = false;
-        for (let i = 0; i < anchorEl.childNodes.length; i++) {
-            const n = anchorEl.childNodes[i];
-            if (n.nodeType === 3) {
-                if (n.textContent && n.textContent.trim().length > 0) return false;
-                continue;
-            }
-            if (n.nodeType === 1 && n.tagName === 'IMG' && !n.classList.contains('emoji')) {
-                hasImg = true;
-                continue;
-            }
-            return false;
-        }
-        return hasImg;
-    }
-    measureItemWidth(item, cfg, maxAllowedW, cmContent) {
-        const img = item.tagName === 'IMG' ? item : item.querySelector('img');
-        const attrW = parseFloat(item.getAttribute('width') || img?.getAttribute('width') || '');
-        if (cfg.uniform) {
-            return Math.min(cfg.defaultWidth, maxAllowedW);
-        }
-        if (Number.isFinite(attrW) && attrW > 0) {
-            return Math.min(attrW, maxAllowedW);
-        }
-        if (img) {
-            if (img.complete && img.naturalWidth > 0) {
-                return Math.min(img.naturalWidth, cfg.defaultWidth, maxAllowedW);
-            }
-            if (!img.dataset.oitLoadHooked) {
-                img.dataset.oitLoadHooked = '1';
-                img.addEventListener('load', () => {
-                    if (cmContent && cmContent.isConnected) {
-                        this.scheduleEditorLayout(cmContent);
-                    }
-                }, { once: true });
-            }
-        }
-        return Math.min(cfg.defaultWidth, maxAllowedW);
-    }
-    setLineState(lineEl, desiredClasses, props) {
-        const allLayoutClasses = ['oit-img-line', 'oit-img-line-single', 'oit-img-line-cell', 'oit-img-line-multi', 'oit-img-in-run'];
-        for (const c of allLayoutClasses) {
-            const want = desiredClasses.includes(c);
-            const has = lineEl.classList.contains(c);
-            if (want && !has) lineEl.classList.add(c);
-            else if (!want && has) lineEl.classList.remove(c);
-        }
-        const allPropKeys = ['--oit-col-max-width', '--oit-cell-ml', '--oit-cell-mr', '--oit-cell-mb', '--oit-line-mb', '--oit-multi-max-w'];
-        for (const k of allPropKeys) {
-            const val = props[k];
-            const cur = lineEl.style.getPropertyValue(k);
-            if (val !== undefined) {
-                if (cur !== val) lineEl.style.setProperty(k, val);
-            } else if (cur) {
-                lineEl.style.removeProperty(k);
-            }
-        }
-    }
-    applyEditorLayout(cmContent, entry) {
-        if (!cmContent || !cmContent.isConnected) return;
-        const cfg = this.getConfig();
-        const isLivePreview = !!cmContent.closest('.markdown-source-view.is-live-preview');
-        entry.isApplying = true;
-        try {
-            if (!cfg.enabled || !isLivePreview) {
-                this.clearEditorLayout(cmContent);
-                return;
-            }
-            const containerW = cmContent.clientWidth;
-            if (containerW <= 0) return;
-
-            const lineEls = Array.from(cmContent.children);
-            const parsed = lineEls.map((el) => ({ el, items: this.extractLineImages(el) }));
-
-            const colMaxW = Math.max(60, Math.floor((containerW - (cfg.cols - 1) * cfg.gap - 2) / cfg.cols));
-            const multiColMaxW = Math.max(60, Math.floor((containerW - cfg.cols * cfg.gap - 2) / cfg.cols));
-
-            let i = 0;
-            while (i < parsed.length) {
-                if (!parsed[i].items) {
-                    this.clearLineLayout(parsed[i].el);
-                    i++;
-                    continue;
-                }
-                const runStart = i;
-                let runTotalImages = 0;
-                while (i < parsed.length && parsed[i].items) {
-                    runTotalImages += parsed[i].items.length;
-                    i++;
-                }
-                const run = parsed.slice(runStart, i);
-                this.layoutEditorRun(run, runTotalImages, cfg, containerW, colMaxW, multiColMaxW, cmContent);
-            }
-        } finally {
-            entry.mo.takeRecords();
-            entry.isApplying = false;
-        }
-    }
-    layoutEditorRun(run, runTotalImages, cfg, containerW, colMaxW, multiColMaxW, cmContent) {
-        let idx = 0;
-        while (idx < run.length) {
-            if (run[idx].items.length >= 2) {
-                const entry = run[idx];
-                const hasMoreInRun = idx < run.length - 1;
-                let multiMaxW = '100%';
-                if (entry.items.length > cfg.cols) {
-                    let maxSliceW = 0;
-                    for (let s = 0; s < entry.items.length; s += cfg.cols) {
-                        const slice = entry.items.slice(s, s + cfg.cols);
-                        let sliceW = 0;
-                        for (const item of slice) {
-                            sliceW += this.measureItemWidth(item, cfg, multiColMaxW, cmContent) + cfg.gap;
-                        }
-                        if (sliceW > maxSliceW) maxSliceW = sliceW;
-                    }
-                    multiMaxW = `${Math.min(containerW, Math.ceil(maxSliceW) + 2)}px`;
-                }
-                this.setLineState(entry.el, ['oit-img-line', 'oit-img-line-multi', 'oit-img-in-run'], {
-                    '--oit-col-max-width': `${multiColMaxW}px`,
-                    '--oit-multi-max-w': multiMaxW,
-                    '--oit-line-mb': hasMoreInRun ? `${Math.round(cfg.gap / 2)}px` : '0px'
-                });
-                idx++;
-                continue;
-            }
-            const singleStart = idx;
-            while (idx < run.length && run[idx].items.length === 1) {
-                idx++;
-            }
-            const singles = run.slice(singleStart, idx);
-            const hasMoreAfterSingles = idx < run.length;
-            for (let s = 0; s < singles.length; s += cfg.cols) {
-                const chunk = singles.slice(s, s + cfg.cols);
-                const hasMoreRows = (s + cfg.cols < singles.length) || hasMoreAfterSingles;
-                if (chunk.length === 1) {
-                    const isMultiImageRun = runTotalImages >= 2;
-                    const classes = isMultiImageRun
-                        ? ['oit-img-line', 'oit-img-line-single', 'oit-img-in-run']
-                        : ['oit-img-line', 'oit-img-line-single'];
-                    this.setLineState(chunk[0].el, classes, {
-                        '--oit-col-max-width': `${isMultiImageRun ? colMaxW : containerW}px`,
-                        '--oit-line-mb': hasMoreRows ? `${cfg.gap}px` : '0px'
-                    });
-                } else {
-                    const widths = chunk.map((c) => this.measureItemWidth(c.items[0], cfg, colMaxW, cmContent));
-                    const rowContentW = Math.round(widths.reduce((a, b) => a + b, 0) + (chunk.length - 1) * cfg.gap);
-                    for (let c = 0; c < chunk.length; c++) {
-                        const isFirst = c === 0;
-                        const isLast = c === chunk.length - 1;
-                        const ml = isFirst && cfg.centered ? `max(0px, calc((100% - ${rowContentW}px) / 2))` : '0px';
-                        let mr;
-                        if (!isLast) {
-                            mr = `${cfg.gap}px`;
-                        } else if (cfg.centered) {
-                            mr = `max(1px, calc((100% - ${rowContentW}px) / 2 - 2px))`;
-                        } else {
-                            mr = `max(1px, calc(100% - ${rowContentW}px - 2px))`;
-                        }
-                        this.setLineState(chunk[c].el, ['oit-img-line', 'oit-img-line-cell', 'oit-img-in-run'], {
-                            '--oit-col-max-width': `${colMaxW}px`,
-                            '--oit-cell-ml': ml,
-                            '--oit-cell-mr': mr,
-                            '--oit-cell-mb': hasMoreRows ? `${cfg.gap}px` : '0px'
-                        });
-                    }
-                }
-            }
-        }
-    }
-    isReadingImageNode(node) {
-        if (!node || node.nodeType !== 1) return false;
-        const el = node;
-        if (el.matches('.task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) return false;
-        if (el.classList.contains('internal-embed') && el.classList.contains('image-embed')) return true;
-        if (el.tagName === 'IMG' && !el.classList.contains('emoji')) return true;
-        if (el.tagName === 'A' && this.isPureImageAnchor(el)) return true;
         return false;
     }
-    processReadingElement(rootEl) {
-        const cfg = this.getConfig();
-        if (!cfg.enabled || !rootEl) return;
-        if (rootEl.closest?.('.oit, .modal-content, .task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) return;
-        const paragraphs = rootEl.tagName === 'P' ? [rootEl] : Array.from(rootEl.querySelectorAll('p'));
-        for (const p of paragraphs) {
-            if (p.closest('.callout, table, pre, blockquote, .oit-reading-grid, .task-image-thumbnail-container, .task-img-preview-card, [data-no-toolkit]')) {
-                continue;
+    extractPureImageTokens(lineText, sourcePath) {
+        if (!lineText) return null;
+        const trimmed = lineText.trim();
+        if (!trimmed) return null;
+        if (/^(?:>|#|\||[-*+]\s|\d+\.\s|```|~~~)/.test(trimmed)) return null;
+        const tokenRegex = /!\[\[([^\]\r\n]+)\]\]|!\[([^\]]*)\]\(([^)\r\n]+)\)/g;
+        const tokens = [];
+        let lastIndex = 0;
+        let match;
+        while ((match = tokenRegex.exec(lineText)) !== null) {
+            if (lineText.slice(lastIndex, match.index).trim().length > 0) {
+                return null;
             }
-            this.layoutReadingParagraph(p, cfg.cols);
+            if (match[1] !== undefined) {
+                const inner = match[1];
+                const parts = inner.split('|');
+                if (!this.isImageTarget(parts[0], sourcePath)) {
+                    return null;
+                }
+                tokens.push({ kind: 'wiki', raw: match[0], parts });
+            } else {
+                tokens.push({ kind: 'md', raw: match[0], alt: match[2] || '', url: match[3] || '' });
+            }
+            lastIndex = match.index + match[0].length;
         }
+        if (tokens.length === 0 || lineText.slice(lastIndex).trim().length > 0) {
+            return null;
+        }
+        return tokens;
     }
-    layoutReadingParagraph(p, cols) {
-        const nodes = Array.from(p.childNodes);
-        let i = 0;
-        while (i < nodes.length) {
-            if (!this.isReadingImageNode(nodes[i])) {
-                i++;
-                continue;
+    formatToken(token, targetW, rowCapW, isMultiGroup, cfg) {
+        const effectiveW = isMultiGroup ? Math.min(targetW, rowCapW) : targetW;
+        if (token.kind === 'wiki') {
+            const parts = token.parts.slice();
+            const last = parts.length > 1 ? parts[parts.length - 1].trim() : '';
+            const sizeMatch = last.match(/^(\d+)(?:x(\d+))?$/);
+            if (parts.length === 1) {
+                parts.push(String(effectiveW));
+            } else if (sizeMatch) {
+                const existingW = parseInt(sizeMatch[1], 10);
+                if (cfg.uniform) {
+                    parts[parts.length - 1] = String(effectiveW);
+                } else if (isMultiGroup && existingW > rowCapW) {
+                    parts[parts.length - 1] = String(rowCapW);
+                }
+            } else {
+                parts.push(String(effectiveW));
             }
-            const items = [nodes[i]];
-            const absorbed = [];
-            let j = i + 1;
-            while (j < nodes.length) {
-                const n = nodes[j];
-                if (this.isReadingImageNode(n)) {
-                    items.push(n);
-                    j++;
-                } else if ((n.nodeType === 1 && n.tagName === 'BR') || (n.nodeType === 3 && (!n.textContent || n.textContent.trim().length === 0))) {
-                    // Only absorb <br>/whitespace if followed by another image node in the same run
-                    let look = j + 1;
-                    let foundNext = false;
-                    while (look < nodes.length) {
-                        const ln = nodes[look];
-                        if (this.isReadingImageNode(ln)) {
-                            foundNext = true;
-                            break;
-                        }
-                        if ((ln.nodeType === 1 && ln.tagName === 'BR') || (ln.nodeType === 3 && (!ln.textContent || ln.textContent.trim().length === 0))) {
-                            look++;
-                            continue;
-                        }
-                        break;
-                    }
-                    if (!foundNext) break;
-                    absorbed.push(n);
-                    j++;
-                } else {
+            return `![[${parts.join('|')}]]`;
+        }
+        const alt = token.alt;
+        const altParts = alt ? alt.split('|') : [];
+        const last = altParts.length > 0 ? altParts[altParts.length - 1].trim() : '';
+        const sizeMatch = last.match(/^(\d+)(?:x(\d+))?$/);
+        if (!alt) {
+            return `![${effectiveW}](${token.url})`;
+        }
+        if (sizeMatch) {
+            const existingW = parseInt(sizeMatch[1], 10);
+            if (cfg.uniform) {
+                altParts[altParts.length - 1] = String(effectiveW);
+            } else if (isMultiGroup && existingW > rowCapW) {
+                altParts[altParts.length - 1] = String(rowCapW);
+            }
+            return `![${altParts.join('|')}](${token.url})`;
+        }
+        return `![${alt}|${effectiveW}](${token.url})`;
+    }
+    computeLineEdits(allLines, startLine, endLine, sourcePath) {
+        const cfg = this.getConfig();
+        const lineCount = allLines.length;
+
+        // Compute frontmatter and fenced code line mask across whole document
+        const skipMask = new Array(lineCount).fill(false);
+        let idx = 0;
+        if (lineCount > 0 && allLines[0].trim() === '---') {
+            skipMask[0] = true;
+            idx = 1;
+            while (idx < lineCount) {
+                skipMask[idx] = true;
+                if (allLines[idx].trim() === '---' || allLines[idx].trim() === '...') {
+                    idx++;
                     break;
                 }
+                idx++;
             }
-            const grid = p.ownerDocument.createElement('span');
-            grid.className = 'oit-reading-grid';
-            grid.setAttribute('data-oit-standalone', items.length === 1 ? 'true' : 'false');
-            p.insertBefore(grid, items[0]);
-            for (const sep of absorbed) {
-                if (sep.parentNode === p) p.removeChild(sep);
-            }
-            this.fillReadingGridRows(grid, items, cols);
-            i = j;
         }
-    }
-    fillReadingGridRows(grid, items, cols) {
-        while (grid.firstChild) grid.removeChild(grid.firstChild);
-        grid.setAttribute('data-oit-standalone', items.length === 1 ? 'true' : 'false');
-        for (let k = 0; k < items.length; k += cols) {
-            const row = grid.ownerDocument.createElement('span');
-            row.className = 'oit-reading-row';
-            const slice = items.slice(k, k + cols);
-            for (const item of slice) {
-                row.appendChild(item);
+        let inFence = false;
+        let fenceChar = '';
+        for (let i = idx; i < lineCount; i++) {
+            const fm = allLines[i].trim().match(/^(`{3,}|~{3,})/);
+            if (fm) {
+                if (!inFence) {
+                    inFence = true;
+                    fenceChar = fm[1][0];
+                } else if (fm[1][0] === fenceChar) {
+                    inFence = false;
+                    fenceChar = '';
+                }
+                skipMask[i] = true;
+                continue;
             }
-            grid.appendChild(row);
+            if (inFence) skipMask[i] = true;
         }
+
+        const rowCapW = cfg.cols >= 2
+            ? Math.max(80, Math.floor((680 - cfg.cols * cfg.gap) / cfg.cols))
+            : cfg.defaultWidth;
+
+        const replacements = [];
+        let groupsChanged = 0;
+        let imagesFormatted = 0;
+
+        let line = startLine;
+        while (line <= endLine) {
+            if (skipMask[line]) {
+                line++;
+                continue;
+            }
+            const firstTokens = this.extractPureImageTokens(allLines[line], sourcePath);
+            if (!firstTokens) {
+                line++;
+                continue;
+            }
+            const groupStart = line;
+            const groupTokens = [...firstTokens];
+            line++;
+            while (line <= endLine && !skipMask[line]) {
+                const more = this.extractPureImageTokens(allLines[line], sourcePath);
+                if (!more) break;
+                groupTokens.push(...more);
+                line++;
+            }
+            const groupEnd = line - 1;
+            const isMultiGroup = groupTokens.length >= 2 && cfg.cols >= 2;
+            const formatted = groupTokens.map((tk) => this.formatToken(tk, cfg.defaultWidth, rowCapW, isMultiGroup, cfg));
+            const newGroupLines = [];
+            for (let k = 0; k < formatted.length; k += cfg.cols) {
+                newGroupLines.push(formatted.slice(k, k + cfg.cols).join(''));
+            }
+            const oldText = allLines.slice(groupStart, groupEnd + 1).join('\n');
+            const newText = newGroupLines.join('\n');
+            if (oldText !== newText) {
+                replacements.push({
+                    from: { line: groupStart, ch: 0 },
+                    to: { line: groupEnd, ch: allLines[groupEnd].length },
+                    text: newText
+                });
+                groupsChanged++;
+                imagesFormatted += groupTokens.length;
+            }
+        }
+
+        const newAllLines = allLines.slice();
+        for (let r = replacements.length - 1; r >= 0; r--) {
+            const rep = replacements[r];
+            newAllLines.splice(rep.from.line, rep.to.line - rep.from.line + 1, ...rep.text.split('\n'));
+        }
+        return { replacements, groupsChanged, imagesFormatted, newAllLines, cols: cfg.cols };
     }
-    refreshAllReadingViews() {
-        const cfg = this.getConfig();
-        this.app.workspace.iterateAllLeaves((leaf) => {
-            const previewSections = leaf.view?.containerEl?.querySelectorAll?.('.markdown-preview-view .markdown-preview-section');
-            if (!previewSections) return;
-            previewSections.forEach((section) => {
-                if (!cfg.enabled) {
-                    this.unwrapReadingGridsIn(section);
+    cleanupStaleImageStyles(view) {
+        if (!view || !view.containerEl) return 0;
+        const resizerPlugin = this.app.plugins?.getPlugin?.('resizer');
+        const resizerInst = resizerPlugin?.resizer;
+        if (resizerInst && !resizerInst.isResizing) {
+            try {
+                resizerInst.deactivateResize?.();
+            } catch (e) {}
+            const doc = view.containerEl.ownerDocument || document;
+            doc.querySelectorAll('.image-scale-overlay').forEach((el) => el.remove());
+        }
+        let cleaned = 0;
+        const embeds = view.containerEl.querySelectorAll('.internal-embed.image-embed');
+        embeds.forEach((embed) => {
+            const embedW = embed.getAttribute('width');
+            const img = embed.querySelector('img');
+            if (!img) return;
+            if (img.style.width || img.style.height) {
+                img.style.removeProperty('width');
+                img.style.removeProperty('height');
+                cleaned++;
+            }
+            if (embedW && img.getAttribute('width') !== embedW) {
+                img.setAttribute('width', embedW);
+                cleaned++;
+            }
+        });
+        return cleaned;
+    }
+    resolveMarkdownView() {
+        const active = this.app.workspace.getActiveViewOfType(obsidian.MarkdownView);
+        if (active) return active;
+        const recent = this.app.workspace.getMostRecentLeaf?.()?.view;
+        if (recent instanceof obsidian.MarkdownView) return recent;
+        return null;
+    }
+    mapLineThroughReplacements(lineNum, replacements) {
+        if (!replacements || replacements.length === 0 || typeof lineNum !== 'number') return lineNum;
+        const intLine = Math.floor(lineNum);
+        const frac = lineNum - intLine;
+        let delta = 0;
+        for (const rep of replacements) {
+            const oldSpan = rep.to.line - rep.from.line + 1;
+            const newSpan = rep.text.split('\n').length;
+            if (intLine > rep.to.line) {
+                delta += newSpan - oldSpan;
+            } else if (intLine >= rep.from.line) {
+                return rep.from.line + delta;
+            } else {
+                break;
+            }
+        }
+        return Math.max(0, intLine + delta + frac);
+    }
+    organizeActiveView() {
+        const view = this.resolveMarkdownView();
+        if (!view) {
+            new obsidian.Notice(t('ORGANIZE_IMAGES_NOOP'));
+            return;
+        }
+        this.applyBodyVars();
+        if (view.getMode?.() === 'preview' && view.file) {
+            const sourcePath = view.file.path || '';
+            const previewEl = view.previewMode?.containerEl?.querySelector?.('.markdown-preview-view')
+                || view.contentEl?.querySelector?.('.markdown-preview-view');
+            const savedScroll = view.currentMode?.getScroll?.();
+            const savedTop = previewEl ? previewEl.scrollTop : null;
+            let summary = null;
+            this.app.vault.process(view.file, (data) => {
+                const lines = data.split('\n');
+                const res = this.computeLineEdits(lines, 0, lines.length - 1, sourcePath);
+                summary = res;
+                if (res.replacements.length === 0) return data;
+                return res.newAllLines.join('\n');
+            }).then(() => {
+                if (summary && summary.replacements.length > 0) {
+                    view.previewMode?.rerender(true);
+                }
+                const cleaned = this.cleanupStaleImageStyles(view);
+                const restorePreviewScroll = () => {
+                    if (typeof savedScroll === 'number' && typeof view.currentMode?.applyScroll === 'function') {
+                        const mapped = summary ? this.mapLineThroughReplacements(savedScroll, summary.replacements) : savedScroll;
+                        view.currentMode.applyScroll(mapped);
+                    } else if (previewEl && typeof savedTop === 'number') {
+                        previewEl.scrollTop = savedTop;
+                    }
+                };
+                restorePreviewScroll();
+                const win = view.containerEl?.ownerDocument?.defaultView || window;
+                win.requestAnimationFrame(() => restorePreviewScroll());
+                win.setTimeout(() => {
+                    this.cleanupStaleImageStyles(view);
+                    restorePreviewScroll();
+                }, 80);
+                if (summary && summary.replacements.length > 0) {
+                    new obsidian.Notice(
+                        t('ORGANIZE_IMAGES_DONE')
+                            .replace('{groups}', String(summary.groupsChanged))
+                            .replace('{images}', String(summary.imagesFormatted))
+                            .replace('{cols}', String(summary.cols))
+                    );
+                } else if (cleaned > 0) {
+                    new obsidian.Notice(t('ORGANIZE_IMAGES_REFRESHED').replace('{count}', String(cleaned)));
                 } else {
-                    const existingGrids = section.querySelectorAll('.oit-reading-grid');
-                    existingGrids.forEach((grid) => {
-                        const items = Array.from(grid.querySelectorAll('.oit-reading-row > *'));
-                        if (items.length > 0) {
-                            this.fillReadingGridRows(grid, items, cfg.cols);
-                        }
-                    });
-                    this.processReadingElement(section);
+                    new obsidian.Notice(t('ORGANIZE_IMAGES_NOOP'));
                 }
             });
-        });
+            return;
+        }
+        if (view.editor) {
+            this.organizeEditor(view.editor, view);
+        } else {
+            new obsidian.Notice(t('ORGANIZE_IMAGES_NOOP'));
+        }
     }
-    unwrapAllReadingGrids() {
-        this.app.workspace.iterateAllLeaves((leaf) => {
-            const container = leaf.view?.containerEl;
-            if (container) this.unwrapReadingGridsIn(container);
-        });
-    }
-    unwrapReadingGridsIn(rootEl) {
-        const grids = rootEl.querySelectorAll('.oit-reading-grid');
-        grids.forEach((grid) => {
-            const parent = grid.parentNode;
-            if (!parent) return;
-            const items = Array.from(grid.querySelectorAll('.oit-reading-row > *'));
-            for (let i = 0; i < items.length; i++) {
-                if (i > 0) {
-                    parent.insertBefore(grid.ownerDocument.createElement('br'), grid);
+    organizeEditor(editor, view) {
+        if (!editor) return;
+        const sourcePath = view?.file?.path || '';
+        const lineCount = editor.lineCount();
+        let startLine = 0;
+        let endLine = lineCount - 1;
+        if (editor.somethingSelected()) {
+            const from = editor.getCursor('from');
+            const to = editor.getCursor('to');
+            startLine = from.line;
+            endLine = to.ch === 0 && to.line > from.line ? to.line - 1 : to.line;
+        }
+        const allLines = [];
+        for (let i = 0; i < lineCount; i++) {
+            allLines.push(editor.getLine(i));
+        }
+
+        const { replacements, groupsChanged, imagesFormatted, cols } = this.computeLineEdits(allLines, startLine, endLine, sourcePath);
+
+        const cm = editor.cm;
+        const scrollDOM = cm?.scrollDOM || null;
+        const savedScrollTop = scrollDOM ? scrollDOM.scrollTop : (editor.getScrollInfo?.()?.top ?? null);
+        const savedScrollLeft = scrollDOM ? scrollDOM.scrollLeft : (editor.getScrollInfo?.()?.left ?? 0);
+        let anchorFrom = null;
+        let offsetInBlk = 0;
+        if (cm && scrollDOM && typeof cm.lineBlockAtHeight === 'function') {
+            try {
+                const blk = cm.lineBlockAtHeight(savedScrollTop);
+                anchorFrom = blk.from;
+                offsetInBlk = savedScrollTop - blk.top;
+            } catch (e) {}
+        }
+
+        let mappedAnchorPos = anchorFrom;
+        if (replacements.length > 0) {
+            if (cm && typeof cm.dispatch === 'function' && cm.state) {
+                const changes = replacements.map((rep) => ({
+                    from: editor.posToOffset(rep.from),
+                    to: editor.posToOffset(rep.to),
+                    insert: rep.text
+                }));
+                const tr = cm.state.update({
+                    changes,
+                    scrollIntoView: false
+                });
+                if (typeof anchorFrom === 'number') {
+                    mappedAnchorPos = tr.changes.mapPos(anchorFrom, 1);
                 }
-                parent.insertBefore(items[i], grid);
+                cm.dispatch(tr);
+            } else {
+                // Fallback when CM6 instance is unavailable (e.g. mock editor)
+                for (let r = replacements.length - 1; r >= 0; r--) {
+                    const rep = replacements[r];
+                    editor.replaceRange(rep.text, rep.from, rep.to);
+                }
             }
-            parent.removeChild(grid);
-        });
+        }
+
+        const cleanedNow = this.cleanupStaleImageStyles(view);
+
+        let lastRestoredTop = savedScrollTop;
+        const restoreEditorScroll = () => {
+            if (scrollDOM && cm && typeof mappedAnchorPos === 'number' && typeof cm.lineBlockAt === 'function') {
+                try {
+                    const newBlk = cm.lineBlockAt(mappedAnchorPos);
+                    const targetTop = Math.max(0, newBlk.top + offsetInBlk);
+                    scrollDOM.scrollTop = targetTop;
+                    scrollDOM.scrollLeft = savedScrollLeft;
+                    lastRestoredTop = scrollDOM.scrollTop;
+                    return;
+                } catch (e) {}
+            }
+            if (scrollDOM && typeof savedScrollTop === 'number') {
+                scrollDOM.scrollTop = savedScrollTop;
+                scrollDOM.scrollLeft = savedScrollLeft;
+                lastRestoredTop = scrollDOM.scrollTop;
+            } else if (typeof savedScrollTop === 'number' && typeof editor.scrollTo === 'function') {
+                editor.scrollTo(savedScrollLeft, savedScrollTop);
+            }
+        };
+
+        restoreEditorScroll();
+        const win = view?.containerEl?.ownerDocument?.defaultView || window;
+        win.requestAnimationFrame(() => restoreEditorScroll());
+        win.setTimeout(() => {
+            this.cleanupStaleImageStyles(view);
+            // Only re-anchor if the user has not manually scrolled during the 80ms window
+            if (!scrollDOM || typeof lastRestoredTop !== 'number' || Math.abs(scrollDOM.scrollTop - lastRestoredTop) < 8) {
+                restoreEditorScroll();
+            }
+        }, 80);
+
+        if (replacements.length > 0) {
+            new obsidian.Notice(
+                t('ORGANIZE_IMAGES_DONE')
+                    .replace('{groups}', String(groupsChanged))
+                    .replace('{images}', String(imagesFormatted))
+                    .replace('{cols}', String(cols))
+            );
+        } else if (cleanedNow > 0) {
+            new obsidian.Notice(t('ORGANIZE_IMAGES_REFRESHED').replace('{count}', String(cleanedNow)));
+        } else {
+            new obsidian.Notice(t('ORGANIZE_IMAGES_NOOP'));
+        }
     }
 }
 
@@ -4067,7 +3971,7 @@ class ImageToolkitPlugin extends obsidian.Plugin {
                 btn.className = 'oit-floating-zoom-btn';
                 btn.setAttribute('aria-label', 'Zoom in');
                 btn.setAttribute('data-tooltip-position', 'bottom');
-                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-zoom-in"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>`;
+                obsidian.setIcon(btn, 'zoom-in');
                 doc.body.appendChild(btn);
 
                 btn.addEventListener('mouseenter', () => {
@@ -4566,14 +4470,24 @@ class ImageToolkitPlugin extends obsidian.Plugin {
     }
     onload() {
         this.addSettingTab(new ImageToolkitSettingTab(this.app, this));
+        this.noteImageOrganizer = new NoteImageOrganizer(this);
+        this.addCommand({
+            id: 'organize-note-images',
+            name: t('ORGANIZE_IMAGES_CMD'),
+            callback: () => {
+                this.noteImageOrganizer?.organizeActiveView();
+            }
+        });
         return __awaiter(this, void 0, void 0, function* () {
             console.log('loading %s plugin v%s ...', this.manifest.id, this.manifest.version);
             yield this.loadSettings();
             // this.registerCommands();
             yield this.initContainer(this.settings.viewMode);
             this.refreshViewTrigger();
-            this.noteImageLayout = new NoteImageLayoutManager(this);
-            this.noteImageLayout.init();
+            this.noteImageOrganizer.applyBodyVars();
+            this.app.workspace.onLayoutReady(() => {
+                this.noteImageOrganizer?.applyBodyVars();
+            });
 
             this.bindHoverCopy = (doc, win) => {
                 if (!doc) doc = document;
@@ -4655,7 +4569,7 @@ class ImageToolkitPlugin extends obsidian.Plugin {
             }, { capture: true, passive: true });
 
             // addEventListener for opened new windows
-            this.app.workspace.on('layout-change', () => {
+            this.registerEvent(this.app.workspace.on('layout-change', () => {
                 this.app.workspace.iterateAllLeaves((leaf) => {
                     var _a;
                     if (['markdown', 'image'].includes((_a = leaf.getViewState()) === null || _a === void 0 ? void 0 : _a.type)) {
@@ -4668,19 +4582,18 @@ class ImageToolkitPlugin extends obsidian.Plugin {
                                 bodyEl.setAttr(ImageToolkitPlugin.POPOUT_WINDOW_EVENT, eventId);
                                 this.refreshViewTrigger(bodyEl.ownerDocument);
                                 this.bindHoverCopy(bodyEl.ownerDocument, bodyEl.ownerDocument.defaultView);
-                                this.noteImageLayout?.applyBodyVars();
-                                this.noteImageLayout?.observeAllEditors();
+                                this.noteImageOrganizer?.applyBodyVars();
                             }
                         }
                     }
                 });
-            });
+            }));
         });
     }
     onunload() {
         console.log('unloading ' + this.manifest.id + ' plugin...');
-        this.noteImageLayout?.destroy();
-        this.noteImageLayout = null;
+        this.noteImageOrganizer?.removeBodyVars();
+        this.noteImageOrganizer = null;
         this.getAllContainerViews().forEach(container => {
             container.removeOitContainerView();
         });
