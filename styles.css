@@ -373,3 +373,162 @@ body {
     stroke-width: 2;
     pointer-events: none;
 }
+
+/* Note Image Layout & Default Size */
+body {
+    --oit-img-default-width: 325px;
+    --oit-img-grid-cols: 2;
+    --oit-img-grid-gap: 12px;
+}
+
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-single {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    --oit-col-max-width: 100%;
+    margin-bottom: var(--oit-line-mb, 0px) !important;
+}
+
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-single.oit-img-in-run {
+    --oit-col-max-width: calc((100% - (var(--oit-img-grid-cols, 2) - 1) * var(--oit-img-grid-gap, 12px) - 2px) / var(--oit-img-grid-cols, 2));
+}
+
+body.oit-note-layout-enabled.oit-note-layout-centered .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-single {
+    justify-content: center;
+}
+
+body.oit-note-layout-enabled:not(.oit-note-layout-centered) .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-single {
+    justify-content: flex-start;
+}
+
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-cell {
+    display: inline-flex !important;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    max-width: var(--oit-col-max-width, 100%);
+    margin-left: var(--oit-cell-ml, 0px) !important;
+    margin-right: var(--oit-cell-mr, 0px) !important;
+    margin-bottom: var(--oit-cell-mb, 0px) !important;
+}
+
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    max-width: var(--oit-multi-max-w, 100%);
+    margin-bottom: var(--oit-line-mb, 0px) !important;
+}
+
+body.oit-note-layout-enabled.oit-note-layout-centered .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi {
+    justify-content: center;
+    margin-inline: auto !important;
+}
+
+body.oit-note-layout-enabled:not(.oit-note-layout-centered) .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi {
+    justify-content: flex-start;
+}
+
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi > .internal-embed.image-embed,
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi > img:not(.cm-widgetBuffer):not(.emoji),
+body.oit-note-layout-enabled .markdown-source-view.is-live-preview .cm-content .cm-line.oit-img-line-multi > a {
+    margin: calc(var(--oit-img-grid-gap, 12px) / 2) !important;
+}
+
+/* Reading View Grid */
+body.oit-note-layout-enabled .markdown-preview-view .oit-reading-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oit-img-grid-gap, 12px);
+    width: 100%;
+    margin: 6px 0;
+}
+
+body.oit-note-layout-enabled.oit-note-layout-centered .markdown-preview-view .oit-reading-grid {
+    align-items: center;
+}
+
+body.oit-note-layout-enabled:not(.oit-note-layout-centered) .markdown-preview-view .oit-reading-grid {
+    align-items: flex-start;
+}
+
+body.oit-note-layout-enabled .markdown-preview-view .oit-reading-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--oit-img-grid-gap, 12px);
+    width: 100%;
+    --oit-col-max-width: calc((100% - (var(--oit-img-grid-cols, 2) - 1) * var(--oit-img-grid-gap, 12px) - 2px) / var(--oit-img-grid-cols, 2));
+}
+
+body.oit-note-layout-enabled .markdown-preview-view .oit-reading-grid[data-oit-standalone="true"] .oit-reading-row {
+    --oit-col-max-width: 100%;
+}
+
+body.oit-note-layout-enabled.oit-note-layout-centered .markdown-preview-view .oit-reading-row {
+    justify-content: center;
+}
+
+body.oit-note-layout-enabled:not(.oit-note-layout-centered) .markdown-preview-view .oit-reading-row {
+    justify-content: flex-start;
+}
+
+/* Image sizing inside managed Live Preview & Reading View containers */
+body.oit-note-layout-enabled .cm-line.oit-img-line .internal-embed.image-embed,
+body.oit-note-layout-enabled .oit-reading-row .internal-embed.image-embed {
+    max-width: var(--oit-col-max-width, 100%);
+    flex: 0 1 auto;
+}
+
+body.oit-note-layout-enabled .cm-line.oit-img-line .internal-embed.image-embed:not([width]),
+body.oit-note-layout-enabled .oit-reading-row .internal-embed.image-embed:not([width]) {
+    width: fit-content;
+    max-width: min(var(--oit-img-default-width, 325px), var(--oit-col-max-width, 100%));
+}
+
+body.oit-note-layout-enabled .cm-line.oit-img-line .internal-embed.image-embed .image-wrapper,
+body.oit-note-layout-enabled .oit-reading-row .internal-embed.image-embed .image-wrapper {
+    max-width: 100%;
+}
+
+body.oit-note-layout-enabled .cm-line.oit-img-line .internal-embed.image-embed img,
+body.oit-note-layout-enabled .oit-reading-row .internal-embed.image-embed img {
+    max-width: 100%;
+    height: auto;
+}
+
+body.oit-note-layout-enabled .cm-line.oit-img-line > img:not(.cm-widgetBuffer):not(.emoji):not([width]),
+body.oit-note-layout-enabled .cm-line.oit-img-line > a > img:not([width]),
+body.oit-note-layout-enabled .oit-reading-row > img:not(.emoji):not([width]),
+body.oit-note-layout-enabled .oit-reading-row > a > img:not([width]) {
+    max-width: min(var(--oit-img-default-width, 325px), var(--oit-col-max-width, 100%));
+    height: auto;
+}
+
+body.oit-note-layout-enabled .cm-line.oit-img-line > img[width]:not(.cm-widgetBuffer):not(.emoji),
+body.oit-note-layout-enabled .cm-line.oit-img-line > a > img[width],
+body.oit-note-layout-enabled .oit-reading-row > img[width]:not(.emoji),
+body.oit-note-layout-enabled .oit-reading-row > a > img[width] {
+    max-width: var(--oit-col-max-width, 100%);
+    height: auto;
+}
+
+/* Optional uniform width override across all images in layout */
+body.oit-note-layout-enabled.oit-note-layout-uniform .cm-line.oit-img-line .internal-embed.image-embed,
+body.oit-note-layout-enabled.oit-note-layout-uniform .oit-reading-row .internal-embed.image-embed {
+    width: min(var(--oit-img-default-width, 325px), var(--oit-col-max-width, 100%)) !important;
+    max-width: var(--oit-col-max-width, 100%) !important;
+}
+
+body.oit-note-layout-enabled.oit-note-layout-uniform .cm-line.oit-img-line .internal-embed.image-embed .image-wrapper,
+body.oit-note-layout-enabled.oit-note-layout-uniform .cm-line.oit-img-line .internal-embed.image-embed img,
+body.oit-note-layout-enabled.oit-note-layout-uniform .oit-reading-row .internal-embed.image-embed .image-wrapper,
+body.oit-note-layout-enabled.oit-note-layout-uniform .oit-reading-row .internal-embed.image-embed img,
+body.oit-note-layout-enabled.oit-note-layout-uniform .cm-line.oit-img-line > img:not(.cm-widgetBuffer):not(.emoji),
+body.oit-note-layout-enabled.oit-note-layout-uniform .oit-reading-row > img:not(.emoji) {
+    width: min(var(--oit-img-default-width, 325px), var(--oit-col-max-width, 100%)) !important;
+    max-width: 100% !important;
+    height: auto !important;
+}

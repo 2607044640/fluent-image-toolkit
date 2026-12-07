@@ -16,6 +16,7 @@ Fluent Image Toolkit streamlines image handling in Obsidian. It introduces insta
 - **Dual Clipboard Pipeline**: Simultaneously writes native DIB/bitmap formats via Electron and standard PNG blobs via the Web Clipboard API for compatibility with native desktop software and web tools.
 - **Lightbox Viewer**: Preview images with zoom, pan, 90-degree rotation, horizontal and vertical flip, and color inversion.
 - **Note Image Gallery**: Optional bottom navigation bar to switch between all images in the active note while in preview mode.
+- **Note Image Default Size & Grid Layout**: Automatically applies a configurable default width (default `325px`) to un-sized images, centers images, adds spacing (`12px` default), and arranges consecutive images (on the same line or consecutive lines) into `2` or `3` columns per row with automatic line wrapping.
 
 ## Installation
 
@@ -60,6 +61,7 @@ The plugin provides customizable settings in Obsidian Settings > Fluent Image To
 | Background Color | Semi-transparent | Background color for transparent images in preview. |
 | Image Border | Off | Retain border styling around previewed images upon closing. |
 | Gallery Navbar | Off | Display a thumbnail navigation bar of document images. |
+| Note Image Layout | On | Default width (`325px`), images per row (`2`), spacing (`12px`), centered alignment, and optional uniform width. |
 
 ## License
 
